@@ -14,6 +14,27 @@ public void draw()
   background(0);
   bob.move();
   bob.show();
+  for (int i = 0; i < shots.size(); i++) {
+    shots.get(i).move();
+    shots.get(i).show();
+    if (shots.get(i).getCenterX() > width) {
+      shots.remove(i);
+      i--;
+      break;}
+    if (shots.get(i).getCenterY() > height) {
+      shots.remove(i);
+      i--;
+      break; }
+     for (int j = 0; j < rocks.size(); j++) {
+       float d = dist((float)shots.get(i).getCenterX(),(float)shots.get(i).getCenterY(),(float)rocks.get(j).getCenterX(),(float)rocks.get(j).getCenterY());
+         if (d < 10) {
+           rocks.remove(j);
+           rocks.add(new Asteroid());
+           j--;
+           shots.remove(i);
+           i--;
+           break;} }
+    }
   for (int i = 0; i < nightSky.length; i++) {
    nightSky[i].show();
 }
@@ -47,4 +68,6 @@ public void keyPressed(){
  }
  if (key == 'd' || key =='D') {
   bob.turn(-10); }
+ if (key == ' ') {
+  shots.add(new Bullet(bob)); } 
  }
